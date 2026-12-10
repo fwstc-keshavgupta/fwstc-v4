@@ -20,30 +20,29 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(event){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event});}
   });
 
-  /* Responsive mobile/tablet drawer: allow scrolling & dynamic <details> expansion */
+  /* Responsive mobile/tablet drawer: own toggle so it works even if page inline script errors */
   const menuBtn=document.getElementById('menuBtn');
   const mobileMenu=document.getElementById('mobileMenu');
   if(menuBtn&&mobileMenu){
-    const syncMenuState=()=>{
-      const open=mobileMenu.style.maxHeight&&mobileMenu.style.maxHeight!=='0px';
+    const setMenuOpen=(open)=>{
       mobileMenu.classList.toggle('fw-menu-open',open);
+      mobileMenu.style.maxHeight=open?'calc(100dvh - 76px)':'0px';
       menuBtn.setAttribute('aria-expanded',String(open));
+      const icon=document.getElementById('menuIcon');
+      if(icon)icon.innerHTML=open?'<path d="M6 6l12 12M18 6 6 18"/>':'<path d="M4 7h16M4 12h16M4 17h10"/>';
     };
-    menuBtn.addEventListener('click',()=>requestAnimationFrame(syncMenuState));
-    mobileMenu.querySelectorAll('.m-link').forEach(l=>l.addEventListener('click',()=>requestAnimationFrame(syncMenuState)));
+    menuBtn.addEventListener('click',e=>{
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setMenuOpen(!mobileMenu.classList.contains('fw-menu-open'));
+    },true);
+    mobileMenu.querySelectorAll('.m-link').forEach(l=>l.addEventListener('click',()=>setMenuOpen(false)));
     mobileMenu.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
       if(mobileMenu.classList.contains('fw-menu-open')){
         mobileMenu.style.maxHeight='calc(100dvh - 76px)';
       }
     }));
-    const closeMenu=()=>{
-      mobileMenu.style.maxHeight='0px';
-      mobileMenu.classList.remove('fw-menu-open');
-      menuBtn.setAttribute('aria-expanded','false');
-      const icon=document.getElementById('menuIcon');
-      if(icon)icon.innerHTML='<path d="M4 7h16M4 12h16M4 17h10"/>';
-    };
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenu.classList.contains('fw-menu-open'))closeMenu();});
-    window.addEventListener('resize',()=>{if(window.innerWidth>=1280&&mobileMenu.classList.contains('fw-menu-open'))closeMenu();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenu.classList.contains('fw-menu-open'))setMenuOpen(false);});
+    window.addEventListener('resize',()=>{if(window.innerWidth>=1280&&mobileMenu.classList.contains('fw-menu-open'))setMenuOpen(false);});
   }
 });
