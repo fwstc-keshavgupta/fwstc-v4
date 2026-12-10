@@ -1,1 +1,55 @@
-img{max-width:100%;height:auto}body{overflow-x:hidden;padding-bottom:65px} .upgrade-panel{max-width:1100px;margin:32px auto;padding:32px 20px;background:#f5f6f8;color:#151922;border-radius:16px}.upgrade-panel h1{font-size:clamp(28px,5vw,48px);font-weight:800}.upgrade-panel h2{font-size:24px;font-weight:700;margin:16px 0}.upgrade-panel p{margin:12px 0}.upgrade-links{padding:18px;text-align:center;line-height:2}.upgrade-links a{text-decoration:underline}.upgrade-btn,.upgrade-sticky a{display:inline-block;background:#b3121a;color:white;padding:12px 18px;border-radius:6px;font-weight:700}.upgrade-sticky{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#101522;display:flex;justify-content:center;gap:6px;padding:8px}.upgrade-panel label{display:block;margin:12px 0}.upgrade-panel input:not([type=checkbox]),.upgrade-panel select{display:block;width:100%;max-width:550px;background:white;border:1px solid #aaa;padding:12px;border-radius:6px}@media(max-width:600px){.upgrade-sticky a{flex:1;text-align:center;padding:10px 4px;font-size:13px}.upgrade-panel{margin:15px 8px}}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+img{height:auto}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+
+/* Content panels & forms */
+.upgrade-panel{max-width:1100px;margin:32px auto;padding:32px 24px;background:#f5f6f8;color:#151922;border-radius:16px}
+.upgrade-panel h1{font-size:clamp(26px,5vw,48px);font-weight:800;line-height:1.15}
+.upgrade-panel h2{font-size:clamp(20px,3vw,26px);font-weight:700;margin:16px 0}
+.upgrade-panel p{margin:12px 0;line-height:1.65}
+.upgrade-links{padding:18px;text-align:center;line-height:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px}
+.upgrade-links a{text-decoration:underline}
+.upgrade-btn,.upgrade-sticky a{display:inline-flex;align-items:center;justify-content:center;background:#b3121a;color:#fff;padding:12px 18px;border-radius:6px;font-weight:700;min-height:44px;text-decoration:none}
+.upgrade-sticky{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#101522;display:flex;justify-content:center;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.22)}
+.upgrade-panel label{display:block;margin:12px 0}
+.upgrade-panel input:not([type=checkbox]),.upgrade-panel select,.upgrade-panel textarea{display:block;width:100%;max-width:550px;background:#fff;border:1px solid #aaa;padding:12px;border-radius:6px;font-size:16px}
+
+/* Keep floating WhatsApp & Back-to-top above the sticky bottom bar */
+div.fixed.bottom-6.right-6:has(#waBtn){bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important;right:16px !important;z-index:99990}
+#waBubble{max-width:calc(100vw - 32px)}
+
+/* Tablet & smaller desktop (<= 1279px): use drawer menu so 11-item desktop nav never overflows */
+@media(max-width:1279px){
+  #header .max-w-7xl > nav{display:none !important}
+  #menuBtn{display:grid !important}
+  #mobileMenu{display:block !important}
+}
+@media(min-width:1280px){
+  #header .max-w-7xl{min-height:76px !important;height:auto !important;gap:16px}
+  #header .max-w-7xl > nav{display:flex !important;align-items:center;justify-content:center;gap:clamp(10px,1.1vw,22px);white-space:nowrap}
+  #header .max-w-7xl > nav a,#header .max-w-7xl > nav button{font-size:clamp(12px,.85vw,14px);line-height:1.25;white-space:nowrap}
+  #menuBtn,#mobileMenu{display:none !important}
+}
+
+/* Scrollable mobile & tablet drawer so expanded <details> never clip */
+#mobileMenu.fw-menu-open{max-height:calc(100dvh - 76px) !important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#mobileMenu nav > a:last-child{padding:.75rem 0;border-top:1px solid #f1f5f9;margin-top:.5rem}
+
+/* Mobile refinements */
+@media(max-width:767px){
+  .upgrade-panel{margin:16px 10px;padding:22px 16px;border-radius:14px}
+  #waBtn{width:54px !important;height:54px !important}
+  #waBtn img{width:30px !important;height:30px !important}
+  #toTop{width:44px !important;height:44px !important}
+  #lightbox #lbPrev,#lightbox #lbNext{width:40px;height:40px;font-size:20px}
+  #lightbox #lbPrev{left:8px}
+  #lightbox #lbNext{right:8px}
+}
+@media(max-width:600px){
+  .upgrade-sticky{gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .upgrade-sticky a{flex:1;text-align:center;padding:10px 4px;font-size:13px;min-height:42px}
+}
+@media(max-width:420px){
+  body > div.bg-ink .max-w-7xl > div:first-child{flex-wrap:wrap;gap:6px 12px}
+}
